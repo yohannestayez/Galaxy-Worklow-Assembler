@@ -1,0 +1,62 @@
+seed: 42
+device: auto
+
+neo4j:
+  database: neo4j
+  graph_name: galaxy-logic-graph
+  write_batch_size: 500
+
+embeddings:
+  model_name: intfloat/e5-large-v2
+  dimension: 1024
+  batch_size: 32
+  version: e5-v2-template-v2
+  query_prefix: "passage: "
+
+similarity:
+  threshold: 0.8
+  top_k: 5
+  batch_size: 256
+  version: structural-mutual-top5-v2
+
+model:
+  hidden_dim: 256
+  num_layers: 3
+  attention_heads: 8
+  dropout: 0.1
+  random_walk_dim: 16
+  temporal_dim: 32
+
+split:
+  train_fraction: 0.8
+  validation_fraction: 0.1
+  seed: 42
+
+training:
+  epochs: 50
+  learning_rate: 1.0e-5
+  weight_decay: 1.0e-5
+  negative_ratio: 2
+  batch_size: 256
+  num_neighbors: [25, 18, 12]
+  warmup_epochs: 5
+  plateau_patience: 2
+  early_stopping_patience: 20
+  evaluation_interval: 3
+  gradient_clip: 1.0
+  bce_weight: 1.0
+  cosine_weight: 0.5
+  monitor_metric: NDCG@10
+
+evaluation:
+  ks: [1, 3, 5, 10]
+  score_batch_size: 2048
+  compute_global_ap: true
+
+artifacts:
+  root: artifacts
+  graph_file: graphs/prepared_graph.pt
+  checkpoint_file: checkpoints/best_model.pt
+  history_file: metrics/training_history.json
+  validation_metrics_file: metrics/validation.json
+  test_metrics_file: metrics/test.json
