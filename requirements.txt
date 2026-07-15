@@ -1,0 +1,9 @@
+graphdatascience==1.17
+numpy==2.2.6
+pandas==2.3.3
+PyYAML==6.0.3
+scikit-learn==1.8.0
+sentence-transformers==5.2.1
+torch==2.10.0
+torch-geometric==2.7.0
+tqdm==4.67.1
